@@ -74,7 +74,7 @@ export default function Home() {
           <div className="grid grid-col-1 md:grid-cols-2 gap-10 lg:grid-cols-3 justify-center">
             {services && services.map((service, index) => (
               <article
-                className="border text-center md:text-start border-gray-700 bg-gray-950 rounded-lg space-y-5 md:space-y-10 cursor-pointer hover:bg-slate-900 p-8 w-md md:w-full"
+                className="border text-center md:text-start border-gray-700 bg-gray-950 rounded-lg space-y-5 md:space-y-10 cursor-pointer hover:bg-slate-900 p-8 w-full"
                 role="article"
                 aria-labelledby="card2-heading"
                 key={index}
@@ -131,19 +131,19 @@ export default function Home() {
             </Button>
           </div>
         </section>
-        <section className="flex gap-10 size-full max-w-7xl">
+        <section className="flex flex-col md:flex-row gap-3 md:gap-10 size-full max-w-7xl">
           <div className="size-full space-y-5 p-10">
             <h5 className="inline-block uppercase text-xs bg-slate-950 border border-slate-700 py-1 px-3 rounded">Contact us</h5>
             <h2 className="text-5xl">Have any Question?</h2>
             <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d6760.140144379605!2d74.8670718!3d32.094391800000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2s!4v1760948995449!5m2!1sen!2s" className="w-full" height={300} allowFullScreen={false} loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
           </div>
-          <div className="w-full p-10">
+          <div className="w-full p-4 md:p-10">
             <form className="bg-slate-950 border border-slate-700 shadow-xl w-full p-10 rounded-2xl">
               <div className="grid gap-6 mb-6 grid-cols-1">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div className="grid w-full items-center gap-1">
                     <Label htmlFor="fullname" className="text-xs">Full Name</Label>
-                    <Input type="text" id="fullname" placeholder="Type Here" required className="border-slate-700" />
+                    <Input type="text" id="fullname" placeholder="Type Here" required className="border-slate-700 placeholder-text-sm md:placeholder-text-base" />
                   </div>
                   <div className="grid w-full items-center gap-1">
                     <Label htmlFor="phone_number" className="text-xs">Phone Number</Label>

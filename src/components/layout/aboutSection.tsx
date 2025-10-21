@@ -93,7 +93,7 @@ const Aboutus = () => {
             </div>
             <div className="space-y-10 w-full h-full py-10">
                 <h5 className="inline-block uppercase text-xs bg-slate-950 border border-slate-700 py-1 px-3 rounded">About Pakistan AI Lab</h5>
-                <h1 className="text-6xl font-bold leading-18">Empowering Pakistan&apos;s Digital Future</h1>
+                <h1 className="text-4xl md:text-6xl font-bold leading-12 md:leading-18">Empowering Pakistan&apos;s Digital Future</h1>
                 <p className="text-sm leading-5 tracking-wide">At Pakistan Artificial Intelligence Lab, we&apos;re at the forefront of accessible AI education and ignite innovation. From hands-on youth programs to corporate upskilling, we equip individuals and organizations with cutting-edge expertise, driving sustainable growth in Pakistan&apos;s tech ecosystem.</p>
                 <ul className="text-sm [&>*]:space-x-2 space-y-2 ">
                     <li><FaCheck className="inline-block" /> <b>AI & Machine Learning Training:</b> Immersive courses with real-world projects for beginners to experts.</li>
