@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Salena from "@/fonts/Salena";
-
+import Navbar from "@/components/ui/Navbar";
+import Script from 'next/script';
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -15,9 +16,29 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+    <head>
+        {/* Google Analytics */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-JR84VW7E4F"
+          strategy="afterInteractive"   // loads after page is interactive (recommended)
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-JR84VW7E4F', {
+              page_path: window.location.pathname,
+            });
+          `}
+        </Script>
+      </head>
       <body
         className={`${Salena.className} antialiased overflow-x-hidden select-none bg-black text-white`}
       >
+        <header className="p-4 md:p-6">
+          <Navbar />
+        </header>
         {children}
       </body>
     </html>

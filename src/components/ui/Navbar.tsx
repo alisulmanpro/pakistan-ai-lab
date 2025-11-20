@@ -15,7 +15,8 @@ export default function Navbar(): JSX.Element {
         { label: "Contact", href: "/contact" },
     ];
 
-    const [open, setOpen] = useState(false);
+    const [open, setOpen] = useState<Boolean>(false);
+    const [isAnimating, setIsAnimating] = useState<Boolean>(false);
     const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
     const [indicator, setIndicator] = useState({ left: 0, width: 0, visible: false });
 
@@ -35,6 +36,20 @@ export default function Navbar(): JSX.Element {
         setIndicator({ left: 0, width: 0, visible: false });
     }, []);
 
+    useEffect(() => {
+        console.log(open)
+        if (open) return; // only when closing
+        setIsAnimating(true);
+        const timeout = setTimeout(() => setIsAnimating(false), 320);
+        return () => clearTimeout(timeout);
+    }, [open]);
+
+    const handleToggle = () => {
+        // instantly remove rounded-full when opening
+        if (!open) setIsAnimating(true);
+        setOpen((prev) => !prev);
+    };
+
     function updateIndicator(idx: number, show = true) {
         const container = containerRef.current;
         const el = linkRefs.current[idx];
@@ -49,12 +64,17 @@ export default function Navbar(): JSX.Element {
         setIndicator((s) => ({ ...s, visible: false }));
     }
 
+    const borderClass = clsx({
+        "rounded-xl": open || isAnimating,
+        "rounded-full": !open && !isAnimating,
+    });
+
     return (
         <nav>
             <div
                 className={clsx(
                     "relative mx-auto max-w-4xl bg-white/8 backdrop-blur-md border border-white/20 shadow-lg",
-                    open ? "rounded-xl" : "rounded-full"
+                    borderClass
                 )}
                 style={{ WebkitBackdropFilter: "blur(8px)", backdropFilter: "blur(8px)" }}
             >
@@ -128,9 +148,7 @@ export default function Navbar(): JSX.Element {
                     {/* mobile controls */}
                     <div className="flex items-center gap-3 md:hidden">
                         <button
-                            aria-label={open ? "Close menu" : "Open menu"}
-                            aria-expanded={open}
-                            onClick={() => setOpen((s) => !s)}
+                            onClick={handleToggle}
                             className="relative z-20 inline-flex items-center justify-center rounded-md p-2 text-sm ring-0 focus:outline-none focus:ring-2 focus:ring-white/30"
                         >
                             <IoMdMenu className={`size-6 transform transition-transform duration-200 ${open ? "rotate-90" : ""}`} />
@@ -142,7 +160,7 @@ export default function Navbar(): JSX.Element {
 
                     {/* desktop CTA */}
                     <div className="hidden md:block">
-                        <Button className="bg-white text-black rounded-full cursor-pointer">Let&apos;s Talk</Button>
+                        <Button className="bg-white border border-transparent text-black hover:text-white hover:border-white rounded-full cursor-pointer">Let&apos;s Talk</Button>
                     </div>
                 </div>
 

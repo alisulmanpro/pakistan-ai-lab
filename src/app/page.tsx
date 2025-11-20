@@ -50,11 +50,6 @@ export default function Home() {
   ]
   return (
     <Fragment>
-
-      <header className="p-4 md:p-6">
-        <Navbar />
-      </header>
-
       <main className="flex flex-col items-center p-4 md:p-8 mx-auto gap-5">
         <ShowcaseSection />
         <PraiseGrid />
