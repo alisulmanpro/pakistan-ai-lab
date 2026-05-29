@@ -7,6 +7,7 @@ import RubikFont from "@/fonts/Rubil";
 import Background from "./Background";
 import { Button } from "../ui/button";
 import Image from "next/image";
+import Link from "next/link";
 
 // Register ScrollTrigger
 gsap.registerPlugin(ScrollTrigger);
@@ -16,8 +17,8 @@ export default function ShowcaseSection() {
     const logoRef = useRef<HTMLDivElement>(null);
     const leftRef = useRef<HTMLSpanElement>(null);
     const rightRef = useRef<HTMLSpanElement>(null);
-    const firstBtnRef = useRef<HTMLButtonElement>(null);
-    const secondBtnRef = useRef<HTMLButtonElement>(null);
+    const firstBtnRef = useRef<HTMLAnchorElement>(null);
+    const secondBtnRef = useRef<HTMLAnchorElement>(null);
     const collabPlayRef = useRef<HTMLDivElement>(null);
     const collabTextRef = useRef<HTMLDivElement>(null);
     const collabWrapperRef = useRef<HTMLDivElement>(null);
@@ -58,10 +59,8 @@ export default function ShowcaseSection() {
             // 3. Collaboration: bounce scale (entry) – Slight offset for settle + ref check
             const collabElements = [collabPlayRef.current, collabTextRef.current];
             if (!collabElements.every(el => el)) {
-                console.warn("Collab refs not attached yet—check SSR timing"); // Debug: Ref check
                 return;
             }
-            console.log("Collab entry starting..."); // Debug: Timeline trigger
             tl.fromTo(
                 collabElements,
                 { scale: 0, opacity: 0 },
@@ -71,7 +70,7 @@ export default function ShowcaseSection() {
                     duration: 0.7,
                     ease: "back.out(1.6)",
                     stagger: { amount: 0.1 }, // Explicit stagger for reliability
-                    onComplete: () => console.log("Collab entry complete!"), // Debug: Confirm end
+
                 },
                 "words+=0.2" // Balanced offset: Quick but post-subtitles
             );
@@ -101,7 +100,7 @@ export default function ShowcaseSection() {
                     immediateRender: false,
                     pin: false, // Explicit: No pinning to avoid layout shifts
                     // markers: true, // Uncomment to see trigger lines
-                    onUpdate: (self) => console.log("Split progress:", self.progress.toFixed(2)), // Debug initial/final
+
                 },
             });
 
@@ -125,7 +124,7 @@ export default function ShowcaseSection() {
 
     return (
         <section
-            className="max-w-[120rem] w-full md:space-y-14"
+            className="max-w-480 w-full md:space-y-14 p-10 md:p-20"
             role="banner"
             aria-label="Hero section: Artificial Intelligence Laboratory"
         >
@@ -153,16 +152,17 @@ export default function ShowcaseSection() {
                     </h1>
 
                     {/* SUBTITLE */}
+                    {/* Subtitle — role="text" removed (non-standard); using aria-roledescription instead */}
                     <h2
                         id="subtitle"
                         className={`${RubikFont.className} antialiased flex flex-col sm:flex-row justify-between items-center w-full uppercase text-sm sm:text-base md:text-lg lg:text-3xl font-medium tracking-wide gap-1 sm:gap-2 text-white/90 -mt-2 md:-mt-4`}
-                        role="text"
+                        aria-roledescription="subtitle"
                     >
                         <span ref={leftRef} className="inline-block will-change-transform">
                             Artificial Intelligence
                         </span>
                         <span ref={rightRef} className="inline-block will-change-transform">
-                            Laboratory
+                            Lab
                         </span>
                     </h2>
                 </div>
@@ -170,42 +170,47 @@ export default function ShowcaseSection() {
                 {/* ---------- BUTTONS ---------- */}
                 <div className="my-4 flex flex-col sm:flex-row gap-3 justify-start w-full">
                     <Button
-                        ref={firstBtnRef}
-                        className="bg-white text-black hover:bg-gray-200 w-full sm:w-fit px-10 h-12 sm:h-14 will-change-transform"
+                        asChild
+                        className="bg-white text-black hover:bg-gray-200 active:scale-95 focus-visible:ring-2 focus-visible:ring-white w-full sm:w-fit px-10 h-12 sm:h-14 will-change-transform transition-all"
                     >
-                        What we deliver
+                        <Link ref={firstBtnRef} href="/services">What we deliver</Link>
                     </Button>
                     <Button
-                        ref={secondBtnRef}
+                        asChild
                         variant="outline"
-                        className="bg-transparent w-full sm:w-fit px-10 h-12 sm:h-14 will-change-transform"
+                        className="bg-transparent w-full sm:w-fit px-10 h-12 sm:h-14 hover:bg-white hover:text-black active:scale-95 focus-visible:ring-2 focus-visible:ring-white will-change-transform transition-all"
                     >
-                        Let's talk
+                        <Link ref={secondBtnRef} href="/contact">Let&apos;s talk</Link>
                     </Button>
                 </div>
             </div>
 
             {/* ---------- COLLABORATION (bounce + scroll split) ---------- */}
-            <div ref={collabWrapperRef} className="flex flex-col justify-center items-center md:flex-row md:justify-between md:items-end gap-10 lg:mx-20 overflow-visible">
+            <div ref={collabWrapperRef} className="flex flex-col justify-center items-center md:flex-row md:justify-between md:items-end gap-10 overflow-visible">
+                {/* Play button — wrapped in <button> for keyboard accessibility */}
                 <div ref={collabPlayRef} className="will-change-transform">
-                    <Image
-                        src="/play.svg"
-                        alt="Play intro video button"
-                        width={180}
-                        height={180}
-                        role="button"
-                        tabIndex={0}
-                        aria-label="Play introductory video for Artificial Intelligence Laboratory"
-                    />
+                    <button
+                        type="button"
+                        aria-label="Play introductory video for Pakistan Artificial Intelligence Laboratory"
+                        className="cursor-pointer bg-transparent border-none p-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 rounded-full"
+                    >
+                        <Image
+                            src="/play.svg"
+                            alt=""
+                            width={180}
+                            height={180}
+                            aria-hidden="true"
+                        />
+                    </button>
                 </div>
 
-                <div ref={collabTextRef} className="flex flex-col items-center md:flex-row gap-1 md:gap-5 will-change-transform mb-10" id="collaboration-heading" role="text">
-                    <p className="*:block">
-                        <span>Collaborate with</span>
-                        <span>Coming Soon</span>
+                {/* Fixed: "Collaborate with Coming Soon" → structured collaboration block */}
+                <div ref={collabTextRef} className="flex flex-col items-center md:flex-row gap-1 md:gap-5 will-change-transform mb-10" id="collaboration-heading">
+                    <p className="text-center md:text-right">
+                        <span className="block">In Collaboration With</span>
                     </p>
                     <hr className="border h-20 hidden md:block" aria-hidden="true" />
-                    <Image src="/nevtec-logo.png" alt="NAVTTC collaboration partner logo" width={100} height={100} role="img" />
+                    <Image src="/nevtec-logo.png" alt="NAVTTC — National Vocational and Technical Training Commission" width={100} height={100} />
                 </div>
             </div>
         </section>

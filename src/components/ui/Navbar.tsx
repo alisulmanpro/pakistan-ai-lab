@@ -12,11 +12,12 @@ export default function Navbar(): JSX.Element {
     const links: NavLink[] = [
         { label: "Home", href: "/" },
         { label: "About", href: "/about" },
+        { label: "Services", href: "/services" },
         { label: "Contact", href: "/contact" },
     ];
 
-    const [open, setOpen] = useState<Boolean>(false);
-    const [isAnimating, setIsAnimating] = useState<Boolean>(false);
+    const [open, setOpen] = useState<boolean>(false);
+    const [isAnimating, setIsAnimating] = useState<boolean>(false);
     const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
     const [indicator, setIndicator] = useState({ left: 0, width: 0, visible: false });
 
@@ -70,7 +71,7 @@ export default function Navbar(): JSX.Element {
     });
 
     return (
-        <nav>
+        <nav aria-label="Main navigation">
             <div
                 className={clsx(
                     "relative mx-auto max-w-4xl bg-white/8 backdrop-blur-md border border-white/20 shadow-lg",
@@ -99,7 +100,7 @@ export default function Navbar(): JSX.Element {
                     >
                         <div className="flex items-center gap-6 group">
                             {links.map((lnk, i) => (
-                                <a
+                                <Link
                                     key={lnk.label}
                                     href={lnk.href}
                                     ref={(el) => {
@@ -124,7 +125,7 @@ export default function Navbar(): JSX.Element {
                                     className="relative z-10 text-sm md:text-base px-1 py-2 transition-colors duration-200 hover:text-white opacity-100 group-hover:opacity-60 hover:opacity-100 focus:opacity-100"
                                 >
                                     {lnk.label}
-                                </a>
+                                </Link>
                             ))}
                         </div>
 
@@ -149,18 +150,22 @@ export default function Navbar(): JSX.Element {
                     <div className="flex items-center gap-3 md:hidden">
                         <button
                             onClick={handleToggle}
+                            aria-label="Toggle navigation menu"
+                            aria-expanded={open}
                             className="relative z-20 inline-flex items-center justify-center rounded-md p-2 text-sm ring-0 focus:outline-none focus:ring-2 focus:ring-white/30"
                         >
                             <IoMdMenu className={`size-6 transform transition-transform duration-200 ${open ? "rotate-90" : ""}`} />
                         </button>
-                        <Button className="hidden sm:inline-block bg-white text-black rounded-full cursor-pointer">
-                            Let&apos;s Talk
+                        <Button asChild className="hidden sm:inline-flex bg-white text-black hover:bg-gray-200 active:scale-95 transition-all rounded-full cursor-pointer">
+                            <Link href="/contact">Let&apos;s Talk</Link>
                         </Button>
                     </div>
 
                     {/* desktop CTA */}
                     <div className="hidden md:block">
-                        <Button className="bg-white border border-transparent text-black hover:text-white hover:border-white rounded-full cursor-pointer">Let&apos;s Talk</Button>
+                        <Button asChild className="bg-white border border-transparent text-black hover:bg-black hover:text-white hover:border-white active:scale-95 transition-all rounded-full cursor-pointer">
+                            <Link href="/contact">Let&apos;s Talk</Link>
+                        </Button>
                     </div>
                 </div>
 
@@ -172,19 +177,21 @@ export default function Navbar(): JSX.Element {
                     <div className="px-6 pb-6">
                         <div className="flex flex-col gap-3">
                             {links.map((lnk) => (
-                                <a
+                                <Link
                                     key={lnk.label}
                                     href={lnk.href}
                                     className="block rounded-md px-3 py-2 text-base font-medium hover:bg-white/6"
                                     onClick={() => setOpen(false)}
                                 >
                                     {lnk.label}
-                                </a>
+                                </Link>
                             ))}
 
                             {/* mobile CTA */}
                             <div className="pt-2">
-                                <Button className="w-full bg-white text-black rounded-full">Let&apos;s Talk</Button>
+                                <Button asChild className="w-full bg-white text-black hover:bg-gray-200 active:scale-95 transition-all rounded-full">
+                                    <Link href="/contact" onClick={() => setOpen(false)}>Let&apos;s Talk</Link>
+                                </Button>
                             </div>
                         </div>
                     </div>
