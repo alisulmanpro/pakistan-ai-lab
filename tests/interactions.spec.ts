@@ -72,6 +72,12 @@ test("the Google reviews carousel moves and can be paused", async ({
   await expect.poll(position).toBeLessThan(5);
 });
 
+test("the review button opens Google's review form", async ({ page }) => {
+  await expect(
+    page.getByRole("link", { name: "Add a review" }),
+  ).toHaveAttribute("href", "https://g.page/r/CXJrcf5kpEZNEAI/review");
+});
+
 test("the moving strip can be paused", async ({ page }) => {
   await page.getByRole("button", { name: "Pause moving text" }).click();
   await expect(page.locator(".marquee-track")).toHaveCSS(

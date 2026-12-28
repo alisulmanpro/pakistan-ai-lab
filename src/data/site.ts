@@ -21,6 +21,9 @@ export const site = {
 export const googleListingUrl =
   "https://maps.google.com/?cid=5568318742962727794";
 
+/** Opens Google's "write a review" box for the institute. */
+export const googleReviewUrl = "https://g.page/r/CXJrcf5kpEZNEAI/review";
+
 export const googleMapEmbedUrl =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3019.1785627355307!2d74.8644166751637!3d32.09434977395631!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3919536df6f07f4b%3A0x4d46a464fe716b72!2sPakistan%20Artificial%20Intelligence%20Lab!5e1!3m2!1sen!2s!4v1779714054015!5m2!1sen!2s";
 

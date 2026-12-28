@@ -1,5 +1,5 @@
 import { googleRating, reviews } from "@/data/reviews";
-import { googleListingUrl } from "@/data/site";
+import { googleListingUrl, googleReviewUrl } from "@/data/site";
 import { ReviewCarousel, Stars } from "./ReviewCarousel";
 
 export function Reviews() {
@@ -21,9 +21,14 @@ export function Reviews() {
               </p>
             </div>
           </div>
-          <a className="button button-outline" href={googleListingUrl}>
-            See us on Google
-          </a>
+          <div className="button-row">
+            <a className="button button-green" href={googleReviewUrl}>
+              Add a review
+            </a>
+            <a className="button button-outline" href={googleListingUrl}>
+              See us on Google
+            </a>
+          </div>
         </div>
 
         {reviews.length > 0 && <ReviewCarousel />}
