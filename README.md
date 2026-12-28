@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pakistan AI Lab website
 
-## Getting Started
+The website of Pakistan Artificial Intelligence Lab, Narowal: https://pakailab.pk
 
-First, run the development server:
+Built with Next.js, TypeScript and Tailwind CSS. It is exported as plain files, so any web host can serve it.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # work on it at http://localhost:3000
+npm run build    # make the finished site in /out
+npm start        # look at the finished site
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+To put a new version online, run `npm run build` and upload everything inside `/out`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Change the content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| To change | Edit |
+| --- | --- |
+| Courses, durations, topics | `src/data/courses.ts` |
+| Phone, email, address, social links, moving strip | `src/data/site.ts` |
+| Questions and answers | `src/data/faqs.ts` |
+| Trainers | `src/data/trainers.ts` |
+| Google reviews (real ones only) | `src/data/reviews.ts` |
+| News posts | `src/data/news.ts` |
+| Pictures | add the original to `assets/images`, then run `npm run images` |
 
-## Learn More
+The course cards, the footer, the structured data, the sitemap and `/llms.txt` all read these files, so each fact is written once.
 
-To learn more about Next.js, take a look at the following resources:
+- **Course blogs:** the "Read more" button is in `src/components/CourseCard.tsx`. It opens the course on the Services page until its blog exists.
+- **Trainer profiles:** "View profile" in `src/components/Trainers.tsx` is not a link yet, on purpose.
+- **Effects:** scroll and mouse effects are in `src/components/Effects.tsx`. They switch off for visitors who ask for less movement.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Check it
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run lint
+npm run typecheck
+npm run build && npm test
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The first time, run `npx playwright install chromium`. The tests open every page on a computer and a phone size, check accessibility with axe, check every internal link and picture, and try the menu, cards, carousel, map and contact form. They find things by their visible names or by `data-testid`, so people and AI tools can add tests the same way.

@@ -1,46 +1,56 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Rubik } from "next/font/google";
+import Script from "next/script";
+import { Effects } from "@/components/Effects";
+import { Footer } from "@/components/Footer";
+import { HeaderBar } from "@/components/HeaderBar";
+import { JsonLd } from "@/components/JsonLd";
+import { TopBar } from "@/components/TopBar";
+import { site } from "@/data/site";
+import { organizationSchema } from "@/lib/schema";
 import "./globals.css";
-import Salena from "@/fonts/Salena";
-import Navbar from "@/components/ui/Navbar";
-import Script from 'next/script';
+
+const rubik = Rubik({ subsets: ["latin"], variable: "--font-rubik" });
 
 export const metadata: Metadata = {
-  title: "Pakistan Artificial Intelligence Lab — AI Education & Innovation",
-  description: "Pakistan AI Lab offers world-class AI, Machine Learning, and IoT training, corporate upskilling, youth programs, and R&D services. NAVTTC certified.",
+  metadataBase: new URL(site.url),
+  title: { default: site.name, template: `%s | ${site.name}` },
+  description: site.description,
+  applicationName: site.name,
 };
+
+export const viewport: Viewport = { themeColor: "#141d26" };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-    <head>
-        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&display=optional" rel="stylesheet" />
-      </head>
-      <body
-        className={`${Salena.className} antialiased overflow-x-hidden select-none bg-black text-white`}
-      >
-        <header className="p-4 md:p-6">
-          <Navbar />
+    <html lang="en" className={rubik.variable}>
+      <body>
+        <a className="skip-link" href="#content">
+          Skip to content
+        </a>
+        <header data-testid="site-header">
+          <TopBar />
+          <HeaderBar />
         </header>
-        {children}
+        <main id="content" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
+        <Effects />
+        <JsonLd data={organizationSchema} />
 
-        {/* Google Analytics */}
+        {/* Google Analytics, loaded last so it never slows the page */}
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-JR84VW7E4F"
-          strategy="afterInteractive"
+          src={`https://www.googletagmanager.com/gtag/js?id=${site.googleAnalyticsId}`}
+          strategy="lazyOnload"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-JR84VW7E4F', {
-              page_path: window.location.pathname,
-            });
-          `}
+        <Script id="google-analytics" strategy="lazyOnload">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${site.googleAnalyticsId}');`}
         </Script>
       </body>
     </html>
