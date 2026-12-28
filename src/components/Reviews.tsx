@@ -1,7 +1,6 @@
-import { reviews } from "@/data/reviews";
+import { googleRating, reviews } from "@/data/reviews";
 import { googleListingUrl } from "@/data/site";
-
-const STARS = [1, 2, 3, 4, 5];
+import { ReviewCarousel, Stars } from "./ReviewCarousel";
 
 export function Reviews() {
   return (
@@ -14,50 +13,20 @@ export function Reviews() {
         <div className="reviews-heading" data-reveal>
           <div>
             <h2 id="reviews-title">What students say on Google</h2>
-            {reviews.length === 0 && (
-              <p className="muted">
-                Our students leave their reviews on our Google page. Read them
-                there, or add your own.
+            <div className="rating-summary">
+              <Stars rating={googleRating.average} />
+              <p>
+                <strong>{googleRating.average} out of 5</strong> from{" "}
+                {googleRating.count} Google reviews
               </p>
-            )}
+            </div>
           </div>
           <a className="button button-outline" href={googleListingUrl}>
             See us on Google
           </a>
         </div>
 
-        {reviews.length > 0 && (
-          <ul className="reviews">
-            {reviews.map(({ author, rating, text }) => (
-              <li key={author} data-reveal>
-                <figure className="review">
-                  <div
-                    className="stars"
-                    role="img"
-                    aria-label={`${rating} out of 5 stars`}
-                  >
-                    {STARS.map((star) => (
-                      <svg
-                        key={star}
-                        width="22"
-                        height="22"
-                        viewBox="0 0 22 22"
-                        data-filled={star <= rating}
-                      >
-                        <path d="M11 2l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L11 16l-5.6 3 1.2-6.2L2 8.5l6.3-.8z" />
-                      </svg>
-                    ))}
-                  </div>
-                  <blockquote>{text}</blockquote>
-                  <figcaption>
-                    <strong>{author}</strong>
-                    <span>Google review</span>
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        )}
+        {reviews.length > 0 && <ReviewCarousel />}
       </div>
     </section>
   );

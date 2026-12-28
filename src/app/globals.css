@@ -863,17 +863,49 @@
     gap: 16px 32px;
   }
 
+  .rating-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin-top: 16px;
+    color: var(--color-muted);
+  }
+
+  .rating-summary strong {
+    color: var(--color-ink);
+  }
+
+  .review-carousel {
+    margin-top: 32px;
+  }
+
   .reviews {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-    gap: 22px;
-    margin-top: 32px;
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    column-gap: 22px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .reviews li {
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .reviews:focus-visible {
+    outline-offset: -3px;
   }
 
   .review {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
     height: 100%;
     padding: 26px;
     border: 1px solid var(--color-border);
@@ -898,23 +930,64 @@
   }
 
   .review blockquote {
+    display: -webkit-box;
+    overflow: hidden;
     color: var(--color-muted);
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+    line-clamp: 7;
+  }
+
+  .review-more {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-green);
+    text-decoration: underline;
   }
 
   .review figcaption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     margin-top: auto;
+    padding-top: 8px;
   }
 
   .review figcaption strong,
-  .review figcaption span {
+  .review figcaption strong + span {
     display: block;
     font-weight: 600;
   }
 
-  .review figcaption span {
+  .review figcaption strong + span {
     font-size: 15px;
     font-weight: 400;
     color: var(--color-muted);
+  }
+
+  .review-initial {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-pale);
+    font-weight: 700;
+    color: var(--color-green);
+  }
+
+  .review-arrow path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   /* Questions */
@@ -1280,6 +1353,10 @@
   }
 
   @media (min-width: 621px) {
+    .reviews {
+      grid-auto-columns: calc((100% - 22px) / 2);
+    }
+
     .course-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -1379,6 +1456,10 @@
   }
 
   @media (min-width: 1080px) {
+    .reviews {
+      grid-auto-columns: calc((100% - 44px) / 3);
+    }
+
     .course-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       grid-auto-rows: 1fr;
@@ -1439,7 +1520,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
+    html,
+    .reviews {
       scroll-behavior: auto;
     }
 

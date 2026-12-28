@@ -56,6 +56,22 @@ test("the carousel arrows and dots change the picture", async ({ page }) => {
   ).toBeVisible();
 });
 
+test("the Google reviews carousel moves and can be paused", async ({
+  page,
+}) => {
+  const carousel = page.getByTestId("review-carousel");
+  const row = carousel.getByRole("list", { name: "Reviews" });
+  const position = () => row.evaluate((element) => element.scrollLeft);
+  await carousel.scrollIntoViewIfNeeded();
+  await carousel.getByRole("button", { name: "Next review" }).click();
+  await expect.poll(position).toBeGreaterThan(100);
+  await expect(
+    carousel.getByRole("button", { name: "Play reviews" }),
+  ).toBeVisible();
+  await carousel.getByRole("button", { name: "Previous review" }).click();
+  await expect.poll(position).toBeLessThan(5);
+});
+
 test("the moving strip can be paused", async ({ page }) => {
   await page.getByRole("button", { name: "Pause moving text" }).click();
   await expect(page.locator(".marquee-track")).toHaveCSS(
