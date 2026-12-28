@@ -1341,7 +1341,7 @@
     font-size: 15px;
   }
 
-  /* Copyright on its own line, the two legal links side by side below. */
+  /* Phones: centred, links under the copyright. Wider screens: see below. */
   .footer-bottom .wrap {
     display: flex;
     flex-wrap: wrap;
@@ -1414,6 +1414,17 @@
   }
 
   @media (min-width: 621px) {
+    .footer-bottom .wrap {
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .footer-bottom p {
+      flex-basis: auto;
+      margin-right: auto;
+      padding-block: 10px;
+    }
+
     .reviews {
       grid-auto-columns: calc((100% - 22px) / 2);
     }
