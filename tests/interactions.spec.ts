@@ -98,23 +98,34 @@ test("the map loads only when the visitor reaches it", async ({ page }) => {
   await expect(page.locator("iframe")).toHaveAttribute("title", /Google Maps/);
 });
 
-test("the phone menu opens, closes and navigates", async ({
+test("the phone menu opens a drawer, closes and navigates", async ({
   page,
   isMobile,
 }) => {
   test.skip(!isMobile, "The menu button is for small screens");
-  const button = page.getByRole("button", { name: "Menu" });
-  const menu = page.getByRole("navigation", { name: "Main" });
+  const button = page.getByRole("button", { name: "Open menu" });
+  const drawer = page.getByRole("dialog", { name: "Menu" });
 
   await button.click();
-  await expect(menu).toBeVisible();
+  await expect(drawer).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(menu).toBeHidden();
+  await expect(drawer).toBeHidden();
+  await expect(button).toBeFocused();
 
   await button.click();
-  await menu.getByRole("link", { name: "FAQs" }).click();
+  await drawer.getByRole("button", { name: "Close menu" }).click();
+  await expect(drawer).toBeHidden();
+
+  // A tap on the dimmed area beside the drawer closes it too.
+  await button.click();
+  await expect(drawer).toBeInViewport({ ratio: 1 });
+  await page.mouse.click(20, 300);
+  await expect(drawer).toBeHidden();
+
+  await button.click();
+  await drawer.getByRole("link", { name: "FAQs" }).click();
   await expect(page).toHaveURL(/\/faqs\/$/);
-  await expect(menu).toBeHidden();
+  await expect(drawer).toBeHidden();
 });
 
 test("the ring follows the mouse", async ({ page, isMobile }) => {

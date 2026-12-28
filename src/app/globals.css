@@ -18,6 +18,10 @@
     -webkit-text-size-adjust: 100%;
   }
 
+  html:has(.drawer[open]) {
+    overflow: hidden;
+  }
+
   body {
     font-size: 17px;
     line-height: 1.55;
@@ -298,40 +302,95 @@
     width: clamp(168px, 17vw, 206px);
   }
 
-  .menu-button {
-    min-height: 44px;
-    padding: 0 16px;
+  .menu-button,
+  .drawer-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
     border: 1.5px solid var(--color-ink);
     border-radius: 8px;
-    font-size: 17px;
-    font-weight: 600;
+  }
+
+  .menu-button path,
+  .drawer-close path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
   }
 
   .main-nav {
     display: none;
-    flex-basis: 100%;
-    padding-top: 14px;
   }
 
-  .main-nav[data-open="true"] {
-    display: block;
-  }
-
-  .main-nav li a {
+  .main-nav li a,
+  .drawer li a {
     display: block;
     padding: 12px 0;
-    border-top: 1px solid var(--color-line);
     font-weight: 500;
     transition: color 0.2s;
   }
 
   .main-nav li a:hover,
-  .main-nav li a[aria-current] {
+  .main-nav li a[aria-current],
+  .drawer li a:hover,
+  .drawer li a[aria-current] {
     color: var(--color-green);
   }
 
-  .main-nav .button {
+  /* Side drawer for phones and tablets */
+  .drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(320px, 84vw);
+    height: 100dvh;
+    max-height: none;
+    max-width: none;
+    margin: 0 0 0 auto;
+    background: #fff;
+    color: var(--color-ink);
+    overscroll-behavior: contain;
+    translate: 100% 0;
+    transition:
+      translate 0.25s ease,
+      overlay 0.25s allow-discrete,
+      display 0.25s allow-discrete;
+  }
+
+  .drawer[open] {
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .drawer[open] {
+      translate: 100% 0;
+    }
+  }
+
+  .drawer::backdrop {
+    background: rgb(20 29 38 / 0.6);
+  }
+
+  .drawer-panel {
+    min-height: 100%;
+    padding: 16px 22px 28px;
+  }
+
+  .drawer-close {
+    margin-left: auto;
+  }
+
+  .drawer li a {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--color-line);
+    font-size: 19px;
+  }
+
+  .drawer .button {
     display: flex;
+    margin-top: 24px;
   }
 
   /* Hero */
@@ -1434,10 +1493,8 @@
 
     .main-nav {
       display: flex;
-      flex-basis: auto;
       align-items: center;
       gap: 28px;
-      padding-top: 0;
     }
 
     .main-nav ul {
@@ -1446,7 +1503,6 @@
     }
 
     .main-nav li a {
-      border-top: 0;
       border-bottom: 2px solid transparent;
     }
 
