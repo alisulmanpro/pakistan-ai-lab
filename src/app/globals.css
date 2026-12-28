@@ -1341,17 +1341,19 @@
     font-size: 15px;
   }
 
+  /* Copyright on its own line, the two legal links side by side below. */
   .footer-bottom .wrap {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    justify-content: center;
     gap: 0 28px;
     padding-block: 10px;
+    text-align: center;
   }
 
   .footer-bottom p {
-    margin-right: auto;
-    padding: 10px 0;
+    flex-basis: 100%;
+    padding: 10px 0 4px;
   }
 
   .footer-bottom a {
