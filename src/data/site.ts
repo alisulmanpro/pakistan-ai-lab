@@ -1,7 +1,7 @@
 export const site = {
   name: "Pakistan Artificial Intelligence Lab",
   shortName: "Pakistan AI Lab",
-  url: "https://pakailab.pk",
+  url: "https://www.pakailab.pk",
   description:
     "Join a practical AI course in Narowal. Learn AI automation, Python, machine learning, web development and SEO, with a certificate at the end.",
   phone: { display: "+92 306 9691905", href: "tel:+923069691905" },

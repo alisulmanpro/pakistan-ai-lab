@@ -31,7 +31,7 @@ for (const { path, heading } of pages) {
     await expect(h1).toHaveText(heading);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
-      `https://pakailab.pk${path}`,
+      `https://www.pakailab.pk${path}`,
     );
 
     const overflow = await page.evaluate(
