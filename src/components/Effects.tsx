@@ -3,6 +3,9 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
+/** Largest lean of a card, in degrees from edge to edge. */
+const TILT = 9;
+
 /** How quickly the ring catches up with the mouse, from 0 to 1. */
 const FOLLOW_SPEED = 0.2;
 
@@ -57,6 +60,13 @@ export function Effects() {
     const position = { x: 0, y: 0 };
     let frame = 0;
     let shown = false;
+    let tilted: HTMLElement | null = null;
+
+    function untilt() {
+      tilted?.style.removeProperty("--tilt-x");
+      tilted?.style.removeProperty("--tilt-y");
+      tilted = null;
+    }
 
     function draw() {
       position.x += (mouse.x - position.x) * FOLLOW_SPEED;
@@ -83,16 +93,24 @@ export function Effects() {
       );
 
       const card = target.closest<HTMLElement>("[data-glow]");
+      if (tilted && tilted !== card) untilt();
       if (card) {
         const box = card.getBoundingClientRect();
+        const x = (mouse.x - box.left) / box.width;
+        const y = (mouse.y - box.top) / box.height;
         card.style.setProperty("--mouse-x", `${mouse.x - box.left}px`);
         card.style.setProperty("--mouse-y", `${mouse.y - box.top}px`);
+        // The card leans towards the mouse.
+        card.style.setProperty("--tilt-x", `${(0.5 - y) * TILT}deg`);
+        card.style.setProperty("--tilt-y", `${(x - 0.5) * TILT}deg`);
+        tilted = card;
       }
 
       frame ||= requestAnimationFrame(draw);
     }
 
     function leave() {
+      untilt();
       shown = false;
       element!.dataset.shown = "false";
     }

@@ -414,7 +414,7 @@
     text-wrap: wrap;
   }
 
-  .hero h1 span {
+  .hero h1 .hero-accent {
     display: block;
     color: #b9f3da;
   }
@@ -558,7 +558,8 @@
   .card:hover,
   .card:focus-within,
   .trainer:hover {
-    transform: translateY(-4px);
+    transform: perspective(900px) rotateX(var(--tilt-x, 0deg))
+      rotateY(var(--tilt-y, 0deg)) translateY(-8px);
     border-color: var(--color-mint);
     box-shadow: 0 12px 28px rgb(8 105 92 / 0.18);
   }
@@ -1373,7 +1374,134 @@
 
   .before-reveal {
     opacity: 0;
-    translate: 0 28px;
+    translate: 0 56px;
+    scale: 0.92;
+  }
+
+  /* Neighbours arrive one after another. */
+  .course-grid > :nth-child(3n + 2),
+  .trainers > :nth-child(2) [data-glow] {
+    transition-delay: 0.12s;
+  }
+
+  .course-grid > :nth-child(3n) {
+    transition-delay: 0.24s;
+  }
+
+  /* Hero: words rise in, the accent line shimmers, badges float */
+  .word {
+    display: inline-block;
+    animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i) * 0.07s);
+  }
+
+  .hero-accent .word {
+    /* Room for the tails of letters like g, which the gradient would cut. */
+    margin-bottom: -0.15em;
+    padding-bottom: 0.15em;
+    background: linear-gradient(100deg, #b9f3da 40%, #fff 50%, #b9f3da 60%) 0
+      0 / 300% 100%;
+    background-clip: text;
+    color: transparent;
+    animation:
+      rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+      shimmer 4s linear 1.5s infinite;
+    animation-delay: calc(var(--i) * 0.07s), 1.5s;
+  }
+
+  .hero-network {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.2s;
+    mask-image: linear-gradient(#000 45%, transparent 62%);
+  }
+
+  .hero-network[data-running="true"] {
+    opacity: 1;
+  }
+
+  .hero-badges {
+    display: none;
+  }
+
+  .button-green,
+  .button-white,
+  .card-more {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .button-white::before,
+  .button-green::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 35%,
+      rgb(60 203 158 / 0.45) 50%,
+      transparent 65%
+    );
+    translate: -100% 0;
+  }
+
+  .button-white:hover::before,
+  .button-green:hover::before {
+    translate: 100% 0;
+    transition: translate 0.6s;
+  }
+
+  /* A light sweeps across the picture of a hovered card */
+  .card-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 40%,
+      rgb(255 255 255 / 0.35) 50%,
+      transparent 60%
+    );
+    translate: -100% 0;
+  }
+
+  .card:hover .card-photo::after {
+    translate: 100% 0;
+    transition: translate 0.8s;
+  }
+
+  /* Numbers */
+  .stats {
+    padding: clamp(36px, 5vw, 60px) clamp(18px, 4vw, 40px);
+    background: linear-gradient(120deg, #141d26, #08695c, #141d26) 0 0 / 250%
+      100%;
+    color: #fff;
+    animation: shimmer 12s ease-in-out infinite alternate;
+  }
+
+  .stats dl {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    text-align: center;
+  }
+
+  .stats dl > div {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .stats dd {
+    font-size: clamp(44px, 6vw, 72px);
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    color: #b9f3da;
   }
 
   .mouse-ring {
@@ -1435,6 +1563,61 @@
   }
 
   @media (min-width: 900px) {
+    .stats dl {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .hero-network {
+      mask-image: linear-gradient(90deg, #000 32%, transparent 48%);
+    }
+
+    .hero-badges {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: block;
+      pointer-events: none;
+    }
+
+    .hero-badges li {
+      position: absolute;
+      padding: 12px 18px;
+      border: 1px solid rgb(255 255 255 / 0.6);
+      border-radius: 14px;
+      background: rgb(255 255 255 / 0.9);
+      box-shadow: 0 14px 34px rgb(20 29 38 / 0.28);
+      color: var(--color-ink);
+      font-size: 15px;
+      font-weight: 500;
+      backdrop-filter: blur(8px);
+      animation:
+        pop 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) 0.9s both,
+        float 5s ease-in-out 1.5s infinite;
+    }
+
+    .hero-badges b {
+      margin-right: 6px;
+      color: var(--color-green);
+      font-size: 19px;
+    }
+
+    .hero-badges li:nth-child(1) {
+      top: 8%;
+      right: 4%;
+    }
+
+    .hero-badges li:nth-child(2) {
+      bottom: 14%;
+      left: 47%;
+      animation-delay: 1.15s, 2.6s;
+    }
+
+    .hero-badges li:nth-child(3) {
+      right: 3%;
+      bottom: 7%;
+      animation-delay: 1.4s, 3.7s;
+    }
+
     .hero {
       --hero-edge: min(max(40px, 50vw - 600px), 18.7vw);
       display: flex;
@@ -1451,7 +1634,7 @@
       font-size: clamp(42px, 4.6vw, 64px);
     }
 
-    .hero h1 span,
+    .hero h1 .hero-accent,
     .hero h1 br {
       display: inline;
     }
@@ -1624,6 +1807,49 @@
     .trainer:hover img {
       transform: none;
     }
+
+    .word,
+    .stats,
+    .hero-badges li {
+      animation: none !important;
+    }
+
+    .hero-network,
+    .card-photo::after,
+    .button::before {
+      display: none;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 0.7em;
+    rotate: 6deg;
+    filter: blur(6px);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0% 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -12px;
   }
 }
 

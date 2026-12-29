@@ -1,15 +1,30 @@
 import Image from "next/image";
+import { Fragment, type CSSProperties } from "react";
+import { googleRating } from "@/data/reviews";
 import { whatsappLink } from "@/lib/whatsapp";
+import { HeroNetwork } from "./HeroNetwork";
+
+/** Splits a line into words so they can rise into place one after another. */
+function words(text: string, start: number) {
+  return text.split(" ").map((word, index) => (
+    <Fragment key={word + index}>
+      {index > 0 && " "}
+      <span className="word" style={{ "--i": start + index } as CSSProperties}>
+        {word}
+      </span>
+    </Fragment>
+  ));
+}
 
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-copy">
         <h1 id="hero-title">
-          AI Course in Narowal.{" "}
-          <span>
-            Learn <br />
-            it by building it.
+          {words("AI Course in Narowal.", 0)}{" "}
+          <span className="hero-accent">
+            {words("Learn", 4)} <br />
+            {words("it by building it.", 5)}
           </span>
         </h1>
         <p>
@@ -72,6 +87,19 @@ export function Hero() {
           d="M0 0H1092C958 120 868 320 848 480C829 620 786 740 733 836H0Z"
         />
       </svg>
+
+      <HeroNetwork />
+      <ul className="hero-badges">
+        <li>
+          <b>★ {googleRating.average}</b> Google rating
+        </li>
+        <li>
+          <b>AI</b> in every course
+        </li>
+        <li>
+          <b>✓</b> Certificate
+        </li>
+      </ul>
     </section>
   );
 }

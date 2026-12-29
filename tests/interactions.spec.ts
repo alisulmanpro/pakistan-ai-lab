@@ -78,6 +78,21 @@ test("the review button opens Google's review form", async ({ page }) => {
   ).toHaveAttribute("href", "https://g.page/r/CXJrcf5kpEZNEAI/review");
 });
 
+test("the hero network runs and the numbers count up", async ({ page }) => {
+  await expect(page.locator(".hero-network")).toHaveAttribute(
+    "data-running",
+    "true",
+  );
+  const stats = page.getByRole("region", { name: "The lab in numbers" });
+  await stats.scrollIntoViewIfNeeded();
+  await expect(stats.locator("[data-count]")).toHaveText([
+    "8",
+    "4.8",
+    "23",
+    "2",
+  ]);
+});
+
 test("the moving strip can be paused", async ({ page }) => {
   await page.getByRole("button", { name: "Pause moving text" }).click();
   await expect(page.locator(".marquee-track")).toHaveCSS(

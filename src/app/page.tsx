@@ -6,6 +6,7 @@ import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { Marquee } from "@/components/Marquee";
 import { Reviews } from "@/components/Reviews";
+import { Stats } from "@/components/Stats";
 import { Trainers } from "@/components/Trainers";
 import { VisitLab } from "@/components/VisitLab";
 import { courses } from "@/data/courses";
@@ -50,6 +51,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <Stats />
       <CourseGoals />
 
       <section className="section section-joined" aria-labelledby="about-title">
