@@ -1,8 +1,12 @@
 import Image from "next/image";
 import { CourseGoals } from "@/components/CourseGoals";
+import { CtaBand } from "@/components/CtaBand";
+import { FaqList } from "@/components/FaqList";
+import { JoinSteps } from "@/components/JoinSteps";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { courses } from "@/data/courses";
+import { courseFaqs } from "@/data/faqs";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbSchema, coursesSchema } from "@/lib/schema";
@@ -18,6 +22,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHeader
+        current="Services"
         title="IT courses in Narowal"
         intro="Eight practical courses. Every one teaches you to use AI, and every one ends with a certificate."
       />
@@ -78,6 +83,18 @@ export default function ServicesPage() {
       </div>
 
       <CourseGoals />
+      <JoinSteps />
+      <section className="section" aria-labelledby="faqs-title">
+        <div className="wrap split">
+          <h2 id="faqs-title" className="split-narrow">
+            Before you choose
+          </h2>
+          <div className="split-wide">
+            <FaqList faqs={courseFaqs} />
+          </div>
+        </div>
+      </section>
+      <CtaBand />
       <JsonLd data={coursesSchema} />
       <JsonLd data={breadcrumbSchema("Services", "/services/")} />
     </>

@@ -1,5 +1,9 @@
+import { CtaBand } from "@/components/CtaBand";
+import { JoinSteps } from "@/components/JoinSteps";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
+import { Reviews } from "@/components/Reviews";
+import { Stats } from "@/components/Stats";
 import { Trainers } from "@/components/Trainers";
 import { VisitLab } from "@/components/VisitLab";
 import { site } from "@/data/site";
@@ -37,10 +41,35 @@ export default function AboutPage() {
     <>
       <PageHeader
         title={`About ${site.name}`}
+        current="About"
         intro="We are a training institute in Narowal, registered with NAVTTC and PSDF. We teach AI, programming, web development and SEO in practical classes."
       />
 
-      <section className="section" aria-labelledby="reasons-title">
+      <Stats />
+
+      <section className="section" aria-labelledby="mission-title">
+        <div className="wrap split">
+          <h2 id="mission-title" className="split-narrow">
+            Why the lab exists
+          </h2>
+          <div className="split-wide lead" data-reveal>
+            <p>
+              Students in Narowal should not have to leave the city to learn
+              modern computer skills. We bring AI, programming, web development
+              and SEO into practical classes close to home.
+            </p>
+            <p>
+              Every course includes AI, because it is now part of everyday work
+              in each of these fields.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        className="section section-joined"
+        aria-labelledby="reasons-title"
+      >
         <div className="wrap split">
           <h2 id="reasons-title" className="split-narrow">
             How we teach
@@ -66,7 +95,10 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <JoinSteps />
       <VisitLab />
+      <Reviews />
+      <CtaBand />
       <JsonLd data={breadcrumbSchema("About", "/about/")} />
     </>
   );

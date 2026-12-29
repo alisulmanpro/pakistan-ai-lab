@@ -50,4 +50,14 @@ export const visitFaqs: Faq[] = [
     answer:
       "Send us a message on WhatsApp with the name of the course, or visit the lab and speak to a trainer. We will tell you when the next batch starts.",
   },
+  {
+    question: "Do I need any experience to join?",
+    answer:
+      "No experience is needed for the Basic Computer Course with AI or the Python course. Both start from the beginning.",
+  },
+  {
+    question: "Can I practise on real work?",
+    answer:
+      "Yes. Students practise on client work, and there is a paid internship opportunity. Ask a trainer how it works for your course.",
+  },
 ];

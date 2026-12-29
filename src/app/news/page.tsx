@@ -1,53 +1,34 @@
+import { CtaBand } from "@/components/CtaBand";
+import { JsonLd } from "@/components/JsonLd";
+import { NewsList } from "@/components/NewsList";
 import { PageHeader } from "@/components/PageHeader";
-import { newsPosts } from "@/data/news";
-import { site, socialLinks } from "@/data/site";
+import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
-import { whatsappLink } from "@/lib/whatsapp";
+import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata = pageMetadata({
-  title: `News | ${site.name}, Narowal`,
+  title: `News and Course Guides | ${site.name}, Narowal`,
   description:
-    "New batches, course guides and updates from the lab in Narowal.",
+    "Course guides and updates from the lab in Narowal: choosing a first course, the path to machine learning, and SEO with WordPress or Shopify.",
   path: "/news/",
-  index: newsPosts.length > 0,
-});
-
-const dateFormat = new Intl.DateTimeFormat("en-GB", {
-  dateStyle: "long",
-  timeZone: "UTC",
 });
 
 export default function NewsPage() {
-  const facebook = socialLinks.find(({ name }) => name === "Facebook")!;
-
   return (
     <>
       <PageHeader
         title="News from the lab"
-        intro="New batches, course guides and updates."
+        intro="Course guides and updates to help you choose."
+        current="News"
       />
-      <div className="section">
-        <div className="wrap news" data-testid="news">
-          {newsPosts.length === 0 ? (
-            <>
-              <h2>The first post is on its way</h2>
-              <p className="muted">
-                Until then, follow us on <a href={facebook.href}>Facebook</a> or{" "}
-                <a href={whatsappLink()}>ask on WhatsApp</a> when the next batch
-                starts.
-              </p>
-            </>
-          ) : (
-            newsPosts.map(({ title, date, summary, href }) => (
-              <article key={title}>
-                <h2>{href ? <a href={href}>{title}</a> : title}</h2>
-                <time dateTime={date}>{dateFormat.format(new Date(date))}</time>
-                <p>{summary}</p>
-              </article>
-            ))
-          )}
+      <section className="section" aria-labelledby="latest-title">
+        <div className="wrap" data-testid="news">
+          <h2 id="latest-title">Latest guides</h2>
+          <NewsList />
         </div>
-      </div>
+      </section>
+      <CtaBand />
+      <JsonLd data={breadcrumbSchema("News", "/news/")} />
     </>
   );
 }

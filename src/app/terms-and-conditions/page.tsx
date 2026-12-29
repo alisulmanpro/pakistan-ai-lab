@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 export default function TermsAndConditionsPage() {
   return (
     <>
-      <PageHeader title="Terms and Conditions" />
+      <PageHeader title="Terms and Conditions" current="Terms" />
       <div className="section">
         <article className="wrap prose">
           <p>

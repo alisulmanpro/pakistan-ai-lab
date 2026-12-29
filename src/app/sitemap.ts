@@ -11,7 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about/",
     "/faqs/",
     "/contact/",
-    ...(newsPosts.length > 0 ? ["/news/"] : []),
+    "/news/",
+    ...newsPosts.map(({ slug }) => `/news/${slug}/`),
     "/privacy-policy/",
     "/terms-and-conditions/",
   ];

@@ -1,3 +1,4 @@
+import { CtaBand } from "@/components/CtaBand";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
@@ -17,7 +18,11 @@ export const metadata = pageMetadata({
 export default function FaqsPage() {
   return (
     <>
-      <PageHeader title="Questions about our AI courses" />
+      <PageHeader
+        title="Questions about our AI courses"
+        intro="Courses, certificates, registration and joining the next batch."
+        current="FAQs"
+      />
       <div className="section">
         <div className="wrap faq-groups">
           <section aria-labelledby="course-questions">
@@ -34,6 +39,7 @@ export default function FaqsPage() {
           </p>
         </div>
       </div>
+      <CtaBand />
       <JsonLd data={faqSchema([...courseFaqs, ...visitFaqs])} />
       <JsonLd data={breadcrumbSchema("FAQs", "/faqs/")} />
     </>

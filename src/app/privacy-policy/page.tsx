@@ -11,7 +11,7 @@ export const metadata = pageMetadata({
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <PageHeader title="Privacy Policy" />
+      <PageHeader title="Privacy Policy" current="Privacy policy" />
       <div className="section">
         <article className="wrap prose">
           <p>

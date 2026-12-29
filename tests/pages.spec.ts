@@ -7,7 +7,11 @@ const pages = [
   { path: "/about/", heading: /About Pakistan Artificial/ },
   { path: "/faqs/", heading: /Questions about our AI courses/ },
   { path: "/news/", heading: "News from the lab" },
-  { path: "/contact/", heading: /Visit the lab/ },
+  { path: "/contact/", heading: "Contact the lab" },
+  {
+    path: "/news/python-to-machine-learning/",
+    heading: /From Python to Machine Learning/,
+  },
   { path: "/privacy-policy/", heading: "Privacy Policy" },
   { path: "/terms-and-conditions/", heading: "Terms and Conditions" },
 ];
