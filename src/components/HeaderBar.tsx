@@ -4,11 +4,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { courses } from "@/data/courses";
+import { services } from "@/data/services";
 import { navigation, site } from "@/data/site";
 import { whatsappLink } from "@/lib/whatsapp";
 
+const subpages: Record<string, { label: string; href: string }[]> = {
+  "/courses/": courses.map(({ slug, title }) => ({
+    label: title,
+    href: `/courses/${slug}/`,
+  })),
+  "/services/": services.map(({ slug, title }) => ({
+    label: title,
+    href: `/services/${slug}/`,
+  })),
+};
+
 /** Width at which the links fit in the header; matches globals.css. */
-const DESKTOP = "(min-width: 1001px)";
+const DESKTOP = "(min-width: 1101px)";
 
 export function HeaderBar() {
   const pathname = usePathname();
@@ -32,10 +45,14 @@ export function HeaderBar() {
     return () => desktop.removeEventListener("change", closeOnDesktop);
   }, []);
 
-  const links = (
+  const links = (submenus: boolean) => (
     <ul>
       {navigation.map(({ label, href }) => (
-        <li key={href}>
+        <li
+          key={href}
+          // The menu closes again once a page in it has been chosen.
+          className={submenus && subpages[href] ? "has-submenu" : undefined}
+        >
           <Link
             href={href}
             aria-current={pathname === href ? "page" : undefined}
@@ -43,6 +60,23 @@ export function HeaderBar() {
           >
             {label}
           </Link>
+          {submenus && subpages[href] && (
+            <ul
+              className="submenu"
+              onClick={() => (document.activeElement as HTMLElement).blur()}
+            >
+              {subpages[href].map((page) => (
+                <li key={page.href}>
+                  <Link
+                    href={page.href}
+                    aria-current={pathname === page.href ? "page" : undefined}
+                  >
+                    {page.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </li>
       ))}
     </ul>
@@ -83,7 +117,7 @@ export function HeaderBar() {
         </button>
 
         <nav className="main-nav" aria-label="Main">
-          {links}
+          {links(true)}
           {whatsapp}
         </nav>
       </div>
@@ -109,7 +143,7 @@ export function HeaderBar() {
             </svg>
           </button>
           <nav aria-label="Mobile">
-            {links}
+            {links(false)}
             {whatsapp}
           </nav>
         </div>

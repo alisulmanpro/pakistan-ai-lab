@@ -1,102 +1,88 @@
-import Image from "next/image";
-import { CourseGoals } from "@/components/CourseGoals";
+import Link from "next/link";
 import { CtaBand } from "@/components/CtaBand";
-import { FaqList } from "@/components/FaqList";
-import { JoinSteps } from "@/components/JoinSteps";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
-import { courses } from "@/data/courses";
-import { courseFaqs } from "@/data/faqs";
+import { ServiceGrid } from "@/components/ServiceGrid";
+import { serviceSteps, services } from "@/data/services";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
-import { breadcrumbSchema, coursesSchema } from "@/lib/schema";
-import { courseMessage, whatsappLink } from "@/lib/whatsapp";
+import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
+import { whatsappLink } from "@/lib/whatsapp";
 
 export const metadata = pageMetadata({
-  title: "IT Courses in Narowal: SEO, Web Development, Python and AI",
-  description: `Compare the eight courses at ${site.shortName}: SEO, web development, Python, machine learning, AI automation, mobile apps and basic computer skills.`,
+  title: `Software Services in Narowal, Pakistan | ${site.shortName}`,
+  description:
+    "Website, mobile app and custom software development, SEO, AI automation and fixing of vibe coded apps. Software services from Narowal, Pakistan.",
   path: "/services/",
 });
+
+const MESSAGE = "Assalam o alaikum, I want to discuss a software project.";
 
 export default function ServicesPage() {
   return (
     <>
       <PageHeader
+        variant="dark"
         current="Services"
-        title="IT courses in Narowal"
-        intro="Eight practical courses. Every one teaches you to use AI, and every one ends with a certificate."
-      />
+        title="Software development services"
+        intro="Websites, mobile apps, custom software, SEO and AI automation. Tell us the problem and we will suggest the software that solves it."
+      >
+        <div className="button-row">
+          <a className="button button-white" href={whatsappLink(MESSAGE)}>
+            Discuss your project
+          </a>
+        </div>
+      </PageHeader>
 
-      <nav className="course-index" aria-label="Courses on this page">
-        <ul className="wrap">
-          {courses.map(({ slug, title }) => (
-            <li key={slug}>
-              <a href={`#${slug}`}>{title}</a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <div className="wrap course-details">
-        {courses.map((course) => (
-          <article
-            key={course.slug}
-            id={course.slug}
-            className="course-detail"
-            aria-labelledby={`${course.slug}-title`}
-          >
-            <div className="course-detail-photo" data-reveal>
-              <Image
-                src={course.image.src}
-                alt={course.image.alt}
-                width={1200}
-                height={675}
-                sizes="(min-width: 1080px) 560px, 100vw"
-              />
-            </div>
-            <div>
-              <h2 id={`${course.slug}-title`}>{course.title}</h2>
-              <p className="course-detail-duration">{course.duration}</p>
-              <p>{course.description}</p>
-              <h3>What you will learn</h3>
-              <ul className="topics">
-                {course.topics.map((topic) => (
-                  <li key={topic}>{topic}</li>
-                ))}
-              </ul>
-              <p>
-                <strong>With AI, you will</strong> {course.withAi}.
-              </p>
-              <p>
-                <strong>Choose this course to</strong> {course.goal}.
-              </p>
-              <a
-                className="button button-green"
-                href={whatsappLink(courseMessage(course.title))}
-                aria-label={`Ask on WhatsApp about ${course.title}`}
-              >
-                Ask on WhatsApp
-              </a>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      <CourseGoals />
-      <JoinSteps />
-      <section className="section" aria-labelledby="faqs-title">
-        <div className="wrap split">
-          <h2 id="faqs-title" className="split-narrow">
-            Before you choose
-          </h2>
-          <div className="split-wide">
-            <FaqList faqs={courseFaqs} />
-          </div>
+      <section className="section" aria-labelledby="services-title">
+        <div className="wrap">
+          <h2 id="services-title">What we build and fix</h2>
+          <ServiceGrid />
         </div>
       </section>
-      <CtaBand />
-      <JsonLd data={coursesSchema} />
-      <JsonLd data={breadcrumbSchema("Services", "/services/")} />
+
+      <section className="section section-pale" aria-labelledby="process-title">
+        <div className="wrap split">
+          <h2 id="process-title" className="split-narrow">
+            How a project works
+          </h2>
+          <ol className="split-wide timeline">
+            {serviceSteps.map(({ title, text }) => (
+              <li key={title} data-reveal>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="any-title">
+        <div className="wrap prose-block" data-reveal>
+          <h2 id="any-title">Need something that is not listed?</h2>
+          <p>
+            These are the services people ask for most. If your problem needs
+            any other kind of software, describe it to us and we will tell you
+            honestly how we can help.
+          </p>
+          <p>
+            Looking to learn these skills yourself?{" "}
+            <Link href="/courses/">See our IT courses in Narowal</Link>.
+          </p>
+        </div>
+      </section>
+
+      <CtaBand
+        title="Have a project in mind?"
+        text="Send us a short description. It can be in Urdu, Roman Urdu or English."
+        action="Discuss your project"
+        message={MESSAGE}
+        link={{ label: "Contact us", href: "/contact/" }}
+      />
+      {services.map((service) => (
+        <JsonLd key={service.slug} data={serviceSchema(service)} />
+      ))}
+      <JsonLd data={breadcrumbSchema(["Services", "/services/"])} />
     </>
   );
 }

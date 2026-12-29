@@ -1,5 +1,6 @@
 import { courses } from "@/data/courses";
-import { courseFaqs, visitFaqs } from "@/data/faqs";
+import { courseFaqs, serviceFaqs, visitFaqs } from "@/data/faqs";
+import { services } from "@/data/services";
 import { site } from "@/data/site";
 
 export const dynamic = "force-static";
@@ -8,19 +9,23 @@ export const dynamic = "force-static";
 export function GET() {
   const courseLines = courses.map(
     ({ slug, title, duration, description, topics, withAi }) =>
-      `- [${title}](${site.url}/services/#${slug}): ${duration}. ${description} Topics: ${topics.join(", ")}. With AI, you will ${withAi}.`,
+      `- [${title}](${site.url}/courses/${slug}/): ${duration}. ${description} Topics: ${topics.join(", ")}. With AI, you will ${withAi}.`,
   );
-  const faqLines = [...courseFaqs, ...visitFaqs].map(
+  const faqLines = [...courseFaqs, ...visitFaqs, ...serviceFaqs].map(
     ({ question, answer }) => `### ${question}\n\n${answer}`,
   );
 
   const text = `# ${site.name}
 
-> A training institute in Narowal, Pakistan, registered with NAVTTC and PSDF. It teaches AI and IT courses in practical classes. Every course includes AI and ends with a certificate.
+> A training institute in Narowal, Pakistan, registered with NAVTTC and PSDF. It teaches AI and IT courses in practical classes. Every course includes AI and ends with a certificate. It also offers software development services.
 
 ## Courses
 
 ${courseLines.join("\n")}
+
+## Software services
+
+${services.map(({ slug, title, summary }) => `- [${title}](${site.url}/services/${slug}/): ${summary}`).join("\n")}
 
 ## Contact
 

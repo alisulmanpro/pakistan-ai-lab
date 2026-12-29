@@ -9,7 +9,7 @@ export const newsDate = new Intl.DateTimeFormat("en-GB", {
 
 export function NewsList({ except }: { except?: string }) {
   return (
-    <ul className="news-grid">
+    <ul className={except ? "news-grid" : "news-grid news-featured"}>
       {newsPosts
         .filter(({ slug }) => slug !== except)
         .map(({ slug, title, date, summary, image }) => (

@@ -10,7 +10,7 @@ export function ContactPanel() {
       aria-labelledby="contact-title"
     >
       <div className="wrap">
-        <h2 id="contact-title">Visit the lab or ask about the next batch</h2>
+        <h2 id="contact-title">Visit the lab or send us a message</h2>
         <address className="contact-address">{site.address.full}</address>
         <div className="contact-columns">
           <GoogleMap />

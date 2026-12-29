@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { courses } from "@/data/courses";
+import { services } from "@/data/services";
 import { googleListingUrl, navigation, site } from "@/data/site";
 import { whatsappLink } from "@/lib/whatsapp";
 import { SocialLinks } from "./SocialLinks";
@@ -39,7 +40,18 @@ export function Footer() {
           <ul>
             {courses.map(({ slug, title }) => (
               <li key={slug}>
-                <Link href={`/services/#${slug}`}>{title}</Link>
+                <Link href={`/courses/${slug}/`}>{title}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-services">
+          <h2 id="footer-services">Services</h2>
+          <ul>
+            {services.map(({ slug, title }) => (
+              <li key={slug}>
+                <Link href={`/services/${slug}/`}>{title}</Link>
               </li>
             ))}
           </ul>

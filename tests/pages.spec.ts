@@ -3,9 +3,26 @@ import { expect, test } from "@playwright/test";
 
 const pages = [
   { path: "/", heading: /AI Course in Narowal/ },
-  { path: "/services/", heading: "IT courses in Narowal" },
+  { path: "/services/", heading: "Software development services" },
+  {
+    path: "/services/website-development/",
+    heading: "Website Development Services",
+  },
+  {
+    path: "/services/vibe-code-fixing/",
+    heading: "Vibe Coded App and Website Error Fixing",
+  },
+  { path: "/courses/", heading: "IT courses in Narowal" },
+  {
+    path: "/courses/python/",
+    heading: "Python Course in Narowal for Beginners",
+  },
+  {
+    path: "/courses/seo-wordpress/",
+    heading: "SEO Course in Narowal with WordPress",
+  },
   { path: "/about/", heading: /About Pakistan Artificial/ },
-  { path: "/faqs/", heading: /Questions about our AI courses/ },
+  { path: "/faqs/", heading: /Questions about our courses and services/ },
   { path: "/news/", heading: "News from the lab" },
   { path: "/contact/", heading: "Contact the lab" },
   {
@@ -78,4 +95,21 @@ test("every internal link and picture works", async ({ page, request }) => {
       expect(await response.text(), url).toContain(`id="${hash.slice(1)}"`);
     }
   }
+});
+
+test("every page has its own title and description", async ({ request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const paths = [...sitemap.matchAll(/<loc>https:[/][/][^/]+([^<]*)/g)].map(
+    (match) => match[1],
+  );
+  const titles = new Set<string>();
+  const descriptions = new Set<string>();
+  for (const path of paths) {
+    const html = await (await request.get(path)).text();
+    titles.add(html.match(/<title>([^<]*)/)![1]);
+    descriptions.add(html.match(/name="description" content="([^"]*)/)![1]);
+  }
+  expect(paths.length).toBeGreaterThan(25);
+  expect(titles.size).toBe(paths.length);
+  expect(descriptions.size).toBe(paths.length);
 });

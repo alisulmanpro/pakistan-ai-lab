@@ -12,3 +12,11 @@ export function courseMessage(courseTitle: string, name = "") {
     : `${courseTitle} course`;
   return `Assalam o alaikum, ${intro}I want details of the ${course}.`;
 }
+
+export function serviceMessage(serviceTitle: string, name = "") {
+  const intro = name.trim() ? `my name is ${name.trim()}. ` : "";
+  const service = /services$/i.test(serviceTitle)
+    ? serviceTitle
+    : `${serviceTitle} service`;
+  return `Assalam o alaikum, ${intro}I want to ask about your ${service}.`;
+}

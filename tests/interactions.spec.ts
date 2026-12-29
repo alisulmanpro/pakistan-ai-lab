@@ -11,9 +11,9 @@ test("all eight courses are listed and open their details", async ({
   await expect(page.getByTestId(/^course-card-/)).toHaveCount(8);
 
   await page.getByRole("link", { name: "Read more about Python" }).click();
-  await expect(page).toHaveURL(/\/services\/#python$/);
+  await expect(page).toHaveURL(/\/courses\/python\/$/);
   await expect(
-    page.getByRole("heading", { name: "Python", exact: true }),
+    page.getByRole("heading", { level: 1, name: /Python Course/ }),
   ).toBeInViewport();
 });
 
@@ -32,7 +32,7 @@ test("the contact form writes a WhatsApp message", async ({ page }) => {
     route.fulfill({ body: "WhatsApp" }),
   );
   await page.getByLabel("Your name").fill("Ayesha");
-  await page.getByLabel("Course", { exact: true }).selectOption("Python");
+  await page.getByLabel("Course or service").selectOption("Python");
   await page.getByRole("button", { name: "Send on WhatsApp" }).click();
   await page.waitForURL("https://wa.me/**");
   expect(new URL(page.url()).searchParams.get("text")).toBe(
@@ -159,4 +159,24 @@ test("the ring follows the mouse", async ({ page, isMobile }) => {
   }).toPass();
   await page.getByRole("link", { name: "See all courses" }).hover();
   await expect(ring).toHaveAttribute("data-active", "true");
+});
+
+test("the Courses menu opens a course page", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Phones use the drawer");
+  const nav = page.getByRole("navigation", { name: "Main" });
+  await nav.getByRole("link", { name: "Courses", exact: true }).hover();
+  await nav.getByRole("link", { name: "Machine Learning" }).click();
+  await expect(page).toHaveURL(/\/courses\/machine-learning\/$/);
+});
+
+test("the form can ask about a service", async ({ page }) => {
+  await page.route("https://wa.me/**", (route) =>
+    route.fulfill({ body: "WhatsApp" }),
+  );
+  await page.getByLabel("Course or service").selectOption("SEO Services");
+  await page.getByRole("button", { name: "Send on WhatsApp" }).click();
+  await page.waitForURL("https://wa.me/**");
+  expect(new URL(page.url()).searchParams.get("text")).toContain(
+    "SEO Services",
+  );
 });

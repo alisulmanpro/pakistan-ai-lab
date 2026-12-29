@@ -1,4 +1,5 @@
-import { courses } from "@/data/courses";
+import { courses, type Course } from "@/data/courses";
+import type { Service } from "@/data/services";
 import type { Faq } from "@/data/faqs";
 import { googleListingUrl, site, socialLinks } from "@/data/site";
 
@@ -31,6 +32,34 @@ export const organizationSchema = {
     .map(({ href }) => href),
 };
 
+function courseItem(course: Course) {
+  return {
+    "@type": "Course",
+    "@id": `${site.url}/courses/${course.slug}/`,
+    url: `${site.url}/courses/${course.slug}/`,
+    name: course.title,
+    description: course.description,
+    image: `${site.url}${course.image.src.replace(".webp", "-1080.webp")}`,
+    teaches: course.topics,
+    provider: {
+      "@type": "EducationalOrganization",
+      "@id": ORGANIZATION_ID,
+      name: site.name,
+      url: `${site.url}/`,
+    },
+    hasCourseInstance: course.durationsIso.map((duration) => ({
+      "@type": "CourseInstance",
+      courseMode: "onsite",
+      duration,
+      location: {
+        "@type": "Place",
+        name: site.name,
+        address: site.address.full,
+      },
+    })),
+  };
+}
+
 export const coursesSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
@@ -38,33 +67,31 @@ export const coursesSchema = {
   itemListElement: courses.map((course, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    item: {
-      "@type": "Course",
-      "@id": `${site.url}/services/#${course.slug}`,
-      url: `${site.url}/services/#${course.slug}`,
-      name: course.title,
-      description: course.description,
-      image: `${site.url}${course.image.src.replace(".webp", "-1080.webp")}`,
-      teaches: course.topics,
-      provider: {
-        "@type": "EducationalOrganization",
-        "@id": ORGANIZATION_ID,
-        name: site.name,
-        url: `${site.url}/`,
-      },
-      hasCourseInstance: course.durationsIso.map((duration) => ({
-        "@type": "CourseInstance",
-        courseMode: "onsite",
-        duration,
-        location: {
-          "@type": "Place",
-          name: site.name,
-          address: site.address.full,
-        },
-      })),
-    },
+    item: courseItem(course),
   })),
 };
+
+export function courseSchema(course: Course) {
+  return { "@context": "https://schema.org", ...courseItem(course) };
+}
+
+export function serviceSchema(service: Service) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: service.heading,
+    serviceType: service.title,
+    description: service.metaDescription,
+    url: `${site.url}/services/${service.slug}/`,
+    areaServed: { "@type": "Country", name: "Pakistan" },
+    provider: {
+      "@type": "EducationalOrganization",
+      "@id": ORGANIZATION_ID,
+      name: site.name,
+      url: `${site.url}/`,
+    },
+  };
+}
 
 export function faqSchema(faqs: Faq[]) {
   return {
@@ -78,18 +105,16 @@ export function faqSchema(faqs: Faq[]) {
   };
 }
 
-export function breadcrumbSchema(label: string, path: string) {
+/** Home is added in front of the given steps. */
+export function breadcrumbSchema(...trail: [label: string, path: string][]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: label,
-        item: `${site.url}${path}`,
-      },
-    ],
+    itemListElement: [["Home", "/"], ...trail].map(([name, path], index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name,
+      item: `${site.url}${path}`,
+    })),
   };
 }

@@ -7,7 +7,7 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { whatsappLink } from "@/lib/whatsapp";
 
 export const metadata = pageMetadata({
-  title: `Contact | ${site.name}, Narowal`,
+  title: `Contact Us in Narowal | Courses and Software Services`,
   description:
     "Find the lab in Amin Colony, Narowal on Google Maps, or send us a WhatsApp message about the next batch of any course.",
   path: "/contact/",
@@ -46,8 +46,28 @@ export default function ContactPage() {
           </li>
         </ul>
       </section>
+      <section className="section section-pale" aria-labelledby="send-title">
+        <div className="wrap two-lists">
+          <div data-reveal>
+            <h2 id="send-title">Asking about a course?</h2>
+            <ul className="ticks">
+              <li>The course you are interested in</li>
+              <li>Your education and computer experience</li>
+              <li>The time of day that suits you</li>
+            </ul>
+          </div>
+          <div data-reveal>
+            <h2>Asking about a project?</h2>
+            <ul className="ticks">
+              <li>What your business does</li>
+              <li>The problem you want to solve</li>
+              <li>Your website, app or an example you like</li>
+            </ul>
+          </div>
+        </div>
+      </section>
       <ContactPanel />
-      <JsonLd data={breadcrumbSchema("Contact", "/contact/")} />
+      <JsonLd data={breadcrumbSchema(["Contact", "/contact/"])} />
     </>
   );
 }

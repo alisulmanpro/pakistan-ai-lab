@@ -30,6 +30,7 @@ export const googleMapEmbedUrl =
 export const navigation = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about/" },
+  { label: "Courses", href: "/courses/" },
   { label: "Services", href: "/services/" },
   { label: "News", href: "/news/" },
   { label: "FAQs", href: "/faqs/" },

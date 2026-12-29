@@ -25,6 +25,8 @@ To put a new version online, run `npm run build` and upload everything inside `/
 | Trainers | `src/data/trainers.ts` |
 | Google reviews (real ones only) | `src/data/reviews.ts` |
 | News and course guides (each gets its own page) | `src/data/news.ts` |
+| Course page text, outlines and search phrases | `src/data/course-pages.ts` |
+| Software services and their pages | `src/data/services.ts` |
 | Pictures | add the original to `assets/images`, then run `npm run images` |
 
 The course cards, the footer, the structured data, the sitemap and `/llms.txt` all read these files, so each fact is written once.

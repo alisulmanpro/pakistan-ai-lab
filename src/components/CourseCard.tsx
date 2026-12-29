@@ -42,7 +42,7 @@ export function CourseCard({ course, featured = false }: Props) {
             <strong className="card-ai">With AI, you will:</strong> {withAi}
           </p>
           <div className="card-actions">
-            <Link className="button card-more" href={`/services/#${slug}`}>
+            <Link className="button card-more" href={`/courses/${slug}/`}>
               Read more<span className="sr-only"> about {title}</span>
             </Link>
             <a

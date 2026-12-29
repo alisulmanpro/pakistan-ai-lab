@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ContactPanel } from "@/components/ContactPanel";
 import { CourseCard } from "@/components/CourseCard";
 import { CourseGoals } from "@/components/CourseGoals";
@@ -6,6 +7,7 @@ import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { Marquee } from "@/components/Marquee";
 import { Reviews } from "@/components/Reviews";
+import { ServiceGrid } from "@/components/ServiceGrid";
 import { Stats } from "@/components/Stats";
 import { Trainers } from "@/components/Trainers";
 import { VisitLab } from "@/components/VisitLab";
@@ -64,6 +66,20 @@ export default function HomePage() {
           </p>
           <h2 className="trainers-title">Meet your trainers</h2>
           <Trainers />
+        </div>
+      </section>
+
+      <section
+        className="section section-pale"
+        aria-labelledby="software-title"
+      >
+        <div className="wrap">
+          <h2 id="software-title">Software development services</h2>
+          <p className="muted intro">
+            We also build and fix software for businesses.{" "}
+            <Link href="/services/">See all software services</Link>.
+          </p>
+          <ServiceGrid />
         </div>
       </section>
 

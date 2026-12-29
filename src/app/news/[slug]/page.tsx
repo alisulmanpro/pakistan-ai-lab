@@ -78,7 +78,7 @@ export default async function NewsArticlePage({ params }: Props) {
           mainEntityOfPage: `${site.url}/news/${slug}/`,
         }}
       />
-      <JsonLd data={breadcrumbSchema("News", "/news/")} />
+      <JsonLd data={breadcrumbSchema(["News", "/news/"])} />
     </>
   );
 }

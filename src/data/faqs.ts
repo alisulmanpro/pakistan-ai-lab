@@ -61,3 +61,21 @@ export const visitFaqs: Faq[] = [
       "Yes. Students practise on client work, and there is a paid internship opportunity. Ask a trainer how it works for your course.",
   },
 ];
+
+export const serviceFaqs: Faq[] = [
+  {
+    question: "Do you only teach, or do you also build software?",
+    answer:
+      "Both. We teach IT courses and also build websites, mobile apps, custom software and automation, and we offer SEO.",
+  },
+  {
+    question: "How much does a software project cost?",
+    answer:
+      "It depends on what has to be built. Send us a short description and we will agree the price with you before any work starts.",
+  },
+  {
+    question: "Can you fix an app that was built with AI tools?",
+    answer:
+      "Yes. We look at the code, explain what is wrong and fix errors, security gaps and deployment problems.",
+  },
+];

@@ -28,7 +28,7 @@ export default function NewsPage() {
         </div>
       </section>
       <CtaBand />
-      <JsonLd data={breadcrumbSchema("News", "/news/")} />
+      <JsonLd data={breadcrumbSchema(["News", "/news/"])} />
     </>
   );
 }
